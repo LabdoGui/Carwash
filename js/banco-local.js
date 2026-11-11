@@ -35,6 +35,8 @@ const S = {
   pix: null,
   last: null,
   vTab: 'Carro',
-  adm: { q: '', unit: '', status: '', limit: 12 }
+  adm: { q: '', unit: '', status: '', limit: 12 },
+  browse: false,
+  place: null
 };
 let timers = [];

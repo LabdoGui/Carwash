@@ -9,6 +9,7 @@ const PROTECTED = [
   'garage',
   'services',
   'unit',
+  'place',
   'time',
   'checkout',
   'pix',
@@ -21,7 +22,9 @@ function clearTimers() {
 }
 function render() {
   clearTimers();
+  dropPano();
   if (PROTECTED.includes(S.screen) && !S.user) S.screen = 'login';
+  if (S.screen === 'place' && !unitById(S.place && S.place.id)) S.screen = 'unit';
   if (S.screen === 'admin' && !S.adminOk) S.screen = 'login';
   if (S.screen === 'staff' && !S.staffOk) S.screen = 'login';
   const app = $('#app');
@@ -47,6 +50,14 @@ function render() {
   after[S.screen] && after[S.screen]();
 }
 const after = {
+  unit: mountMap,
+  place() {
+    const u = unitById(S.place.id),
+      t = S.place.tab;
+    if (t === 'mapa') mountMap();
+    else if (t === 'fotos') loadPhotos(u);
+    else mountPano(u);
+  },
   mybookings() {
     S._snap = localStorage.getItem(KEY);
     let n = 0;
@@ -93,6 +104,7 @@ function go(to) {
   if (['home', 'mybookings', 'vehicles'].includes(to)) {
     releaseHold();
     S.resched = null;
+    S.browse = false;
   }
   if (to === 'register' || to === 'login') S.terms = null;
   S.screen = to;

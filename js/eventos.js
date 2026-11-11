@@ -151,6 +151,57 @@ const actions = {
     S.draft.time = null;
     render();
   },
+  openUnits: () => {
+    S.browse = true;
+    go('unit');
+  },
+  place: t => openPlace(t.dataset.id),
+  placeTab: t => {
+    S.place.tab = t.dataset.v;
+    render();
+    const b = $('#tab-' + S.place.tab);
+    if (b) b.focus({ preventScroll: true });
+  },
+  pickUnit: t => {
+    const id = t.dataset.id;
+    if (S.browse) {
+      S.browse = false;
+      S.resched = null;
+      S.showForm = false;
+      S.draft = { vehicleId: null, serviceId: null, unit: id, date: null, time: null, pref: '' };
+      go('garage');
+    } else {
+      releaseHold();
+      S.draft.unit = id;
+      S.draft.time = null;
+      go('time');
+    }
+  },
+  retryMap: () => mountMap(),
+  retryPhotos: () => {
+    delete PHOTOS[S.place.id];
+    render();
+  },
+  photo: t => {
+    S.place.i = +t.dataset.i;
+    S.modal = 'photo';
+    render();
+    const b = $('#lbClose');
+    if (b) b.focus();
+  },
+  photoNav: t => {
+    const g = PHOTOS[S.place.id],
+      n = g && g.list ? g.list.length : 0;
+    if (n < 2) return;
+    S.place.i = (S.place.i + +t.dataset.d + n) % n;
+    render();
+    const b = $('.lbnav [data-d="' + t.dataset.d + '"]');
+    if (b) b.focus();
+  },
+  scene: t => {
+    S.place.scene = +t.dataset.i;
+    render();
+  },
   selDate: t => {
     releaseHold();
     S.draft.date = t.dataset.k;
@@ -222,6 +273,7 @@ const actions = {
     S.draft = { vehicleId: null, serviceId: null, unit: null, date: null, time: null, pref: '' };
     S.resched = null;
     S.showForm = false;
+    S.browse = false;
     go('garage');
   },
   selPref: t => {
@@ -342,11 +394,30 @@ document.addEventListener('keydown', e => {
     render();
     return;
   }
+  if (S.modal === 'photo' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    e.preventDefault();
+    actions.photoNav({ dataset: { d: e.key === 'ArrowLeft' ? '-1' : '1' } });
+    return;
+  }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=radio][data-act]')) {
     e.preventDefault();
     e.target.click();
   }
 });
+/* foto que não carrega: a ampliada volta para a miniatura; a miniatura some da galeria */
+document.addEventListener(
+  'error',
+  e => {
+    const t = e.target;
+    if (!t || t.tagName !== 'IMG') return;
+    if (t.dataset.fb) {
+      const f = t.dataset.fb;
+      delete t.dataset.fb;
+      t.src = f;
+    } else if (t.closest('.gal .ph')) t.closest('.ph').hidden = true;
+  },
+  true
+);
 document.addEventListener('input', e => {
   const t = e.target,
     m = t.dataset && t.dataset.mask;

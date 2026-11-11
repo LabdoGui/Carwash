@@ -1,5 +1,6 @@
 /* Carwash — js/telas-cliente.js
-   Telas do cliente: login, cadastro com termos, início, veículos, Meus agendamentos, serviços, local, horário, pagamento e confirmação. */
+   Telas do cliente: login, cadastro com termos, início, veículos, Meus agendamentos, serviços, horário, pagamento e confirmação.
+   (A escolha do local e as telas das unidades ficam em js/telas-unidades.js.) */
 'use strict';
 /* ============ TELAS DO CLIENTE ============ */
 const screens = {};
@@ -203,7 +204,14 @@ screens.home = () => {
       'Realizar um agendamento',
       'Escolha veículo, serviço, unidade e horário'
     ) +
-    homeCard('go', 'vehicles', 'car', 'Cadastro de veículos', 'Veja, adicione ou remova seus carros e motos')
+    homeCard(
+      'go',
+      'vehicles',
+      'car',
+      'Cadastro de veículos',
+      'Veja, adicione ou remova seus carros e motos'
+    ) +
+    homeCard('openUnits', '', 'pin', 'Nossas unidades', 'Mapa, fotos e tour 360° de cada unidade')
   );
 };
 
@@ -550,34 +558,7 @@ screens.services = () => {
   );
 };
 
-/* TELA 04 — Local */
-screens.unit = () =>
-  stepper(2) +
-  backBtn('services') +
-  '<h1>Onde você quer lavar?</h1><p class="sub">Unidades FMU na cidade de São Paulo.</p>' +
-  '<div role="radiogroup" aria-label="Unidades">' +
-  UNITS.map(
-    u =>
-      '<div class="opt' +
-      (S.draft.unit === u.id ? ' sel' : '') +
-      '" role="radio" aria-checked="' +
-      (S.draft.unit === u.id) +
-      '" tabindex="0" data-act="selUnit" data-id="' +
-      u.id +
-      '"><span class="ico">' +
-      ic('pin') +
-      '</span><span class="txt"><b>' +
-      u.id +
-      '</b><span>' +
-      u.city +
-      '</span></span><span class="tick">' +
-      ic('check') +
-      '</span></div>'
-  ).join('') +
-  '</div>' +
-  '<div style="margin-top:18px"><button class="btn primary" data-act="go" data-to="time" ' +
-  (S.draft.unit ? '' : 'disabled') +
-  '>Continuar</button></div>';
+/* TELA 04 — Local e TELA 04B — Unidade (mapa, fotos e tour 360°): ficam em js/telas-unidades.js */
 
 /* TELA 05 — Horário (também usada para reagendar) */
 screens.time = () => {

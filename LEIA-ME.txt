@@ -36,12 +36,16 @@ carwash-site/
     pix.js ................. código Pix Copia e Cola (padrão do Banco Central) e QR Code
     comprovante-pdf.js ..... comprovante em PDF montado no próprio navegador
     telas-cliente.js ....... telas do cliente (login, cadastro e termos, início, veículos, Meus agendamentos,
-                             serviços, local, horário, pagamento, confirmação)
+                             serviços, horário, pagamento, confirmação)
+    telas-unidades.js ...... escolha do local (mapa + lista), "Nossas unidades" e a página de cada unidade
+                             (mapa, fotos da região e tour 360°)
     tela-colaborador.js .... área do colaborador (código da lavagem e andamento)
     painel-admin.js ........ cálculos do painel admin (indicadores, unidades, problemas, colaboradores)
     exportar-excel.js ...... gera as planilhas Excel (.xlsx) sem bibliotecas
     painel-admin-telas.js .. monta a tela do painel admin
-    janelas.js ............. janelas por cima da tela (senhas, reclamação, cancelamento)
+    janelas.js ............. janelas por cima da tela (senhas, reclamação, cancelamento, foto ampliada)
+    mapa-e-tour360.js ...... mapa das unidades (Leaflet + OpenStreetMap) e tour 360° (Pannellum);
+                             essas bibliotecas vêm da internet e só carregam na tela de locais
     navegacao.js ........... desenha a tela atual e troca de tela
     eventos.js ............. o que acontece em cada toque e em cada formulário
     dados-demonstracao.js .. clientes e agendamentos de exemplo para apresentar o painel
@@ -62,6 +66,7 @@ COMO FUNCIONA (resumo para a apresentação)
   - O Pix segue o padrão BR Code do Banco Central (com código de verificação CRC16).
   - O comprovante em PDF e as planilhas Excel são montados pelo próprio app, sem bibliotecas prontas.
   - Funciona sem internet depois da primeira visita e pode ser instalado no Android (PWA).
+    O mapa, as fotos e o tour 360° das unidades precisam de internet; sem conexão aparece um aviso.
 
 
 SENHAS DE DEMONSTRAÇÃO
@@ -80,11 +85,23 @@ PUBLICAR OU ATUALIZAR DE GRAÇA (Netlify)
      Se o celular mostrar a versão antiga, feche e abra o app duas vezes.
 
 
+CONFIGURAR AS UNIDADES (MAPA, FOTOS E TOUR 360°)
+  1. Abra js/config.js e procure:  CONFIGURE AQUI OS LOCAIS
+  2. Em cada unidade dá para mudar:
+       addr ..... endereço mostrado no app
+       lat, lng . posição no mapa (no Google Maps, clique com o botão direito no local e copie as coordenadas)
+       approx ... true enquanto o endereço não estiver confirmado (o app avisa "localização aproximada")
+       photos ... fotos da unidade, ex.: ['fotos/liberdade-1.jpg', 'fotos/liberdade-2.jpg']
+                  (sem fotos, o app mostra lugares conhecidos perto da unidade, com fotos da Wikipédia)
+       pano ..... foto 360° da unidade (proporção 2:1), ex.: 'fotos/liberdade-360.jpg'
+                  (sem foto 360°, o tour usa o Google Street View do endereço)
+  3. Coloque as fotos numa pasta "fotos" dentro do site, troque a versão em sw.js e publique de novo.
+
 COLOCAR A SUA CHAVE PIX
   1. Abra js/config.js e procure:  CONFIGURE AQUI O SEU PIX
   2. Troque:  const PIX_KEY='SUA-CHAVE', PIX_NAME='SEU NOME', PIX_CITY='SUA CIDADE';
      Nome: até 25 letras, MAIÚSCULAS, sem acento. Cidade: até 15 letras, MAIÚSCULAS, sem acento. Mantenha as aspas.
-  3. Em sw.js troque a versão (ex.: carwash-v5 para carwash-v6) e publique a pasta de novo.
+  3. Em sw.js troque a versão (ex.: carwash-v6 para carwash-v7) e publique a pasta de novo.
   Enquanto a chave não for trocada, o Pix é simulado (modo demonstração).
   O app não sabe sozinho que o Pix chegou: o admin ou o colaborador confere no banco e toca em "Confirmar Pix".
   Dica: use uma chave aleatória para não expor CPF ou celular.

@@ -1,8 +1,10 @@
 /* Carwash — js/janelas.js
-   Janelas que abrem por cima da tela: senha do admin, acesso do colaborador, reclamação, cancelamento. */
+   Janelas que abrem por cima da tela: senha do admin, acesso do colaborador, reclamação, cancelamento
+   e a foto ampliada das unidades. */
 'use strict';
 /* ============ modais ============ */
 function modalHtml() {
+  if (S.modal === 'photo') return photoModal();
   if (S.modal === 'admin')
     return (
       '<div class="overlay" data-act="closeModal"><form class="modal stack" data-form="admin" role="dialog" aria-modal="true" aria-labelledby="mt" novalidate><h2 id="mt">Acesso restrito</h2><p class="muted small">Área exclusiva da equipe Carwash.</p>' +
