@@ -7,8 +7,8 @@ Trabalho escolar feito com HTML, CSS e JavaScript puro: sem frameworks, sem serv
 
 ## Ver o site
 
-- **Site:** abra o `index.html` pelo link publicado (veja a seção "Publicação" abaixo).
-- **Código-fonte comentado:** página `codigo-fonte.html` (há um link no rodapé da tela de login).
+- **Site:** https://rococo-licorice-04fdcc.netlify.app
+- **Código-fonte comentado:** https://rococo-licorice-04fdcc.netlify.app/codigo-fonte.html (também há um link no rodapé da tela de login).
 - **Apresentação com todas as telas:** [docs/Carwash_Prototipo_Site_e_App.pdf](docs/Carwash_Prototipo_Site_e_App.pdf)
 
 ## O que o app faz
