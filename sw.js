@@ -1,7 +1,7 @@
 // Carwash — sw.js (service worker)
 // Guarda os arquivos do app no celular para ele abrir mesmo sem internet.
 // Troque a versão (V) sempre que publicar uma atualização.
-const V = 'carwash-v6';
+const V = 'carwash-v7';
 const FILES = [
   './',
   './index.html',
@@ -47,7 +47,8 @@ self.addEventListener('activate', e => {
   e.waitUntil(
     caches
       .keys()
-      .then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x))))
+      // apaga só as versões antigas do Carwash (no GitHub Pages o cache é dividido com os outros sites)
+      .then(k => Promise.all(k.filter(x => x.startsWith('carwash-v') && x !== V).map(x => caches.delete(x))))
       .then(() => self.clients.claim())
   );
 });

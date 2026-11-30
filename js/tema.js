@@ -2,7 +2,7 @@
    Aplica o tema claro/escuro antes de a página aparecer (evita piscar). */
 (function () {
   try {
-    var t = localStorage.getItem('carwash.theme');
+    var t = localStorage.getItem('carwash-app.theme');
     if (t !== 'light' && t !== 'dark') {
       t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }

@@ -1,12 +1,18 @@
 /* Carwash — js/banco-local.js
    Onde os dados ficam guardados (localStorage do navegador) e o estado da tela atual. */
 'use strict';
-const KEY = 'carwash.v1';
+/* No GitHub Pages, todos os sites de labdogui.github.io dividem o mesmo localStorage.
+   Por isso as chaves do Carwash começam com 'carwash-app.' e não se misturam com os outros projetos. */
+const KEY = 'carwash-app.v1';
+const OLD_KEY = 'carwash.v1'; // nome antigo, usado no site do Netlify
 
 const emptyDB = () => ({ users: [], vehicles: [], bookings: [], cards: [], holds: [], requests: [] });
 function loadDB() {
   try {
-    const d = JSON.parse(localStorage.getItem(KEY));
+    let raw = localStorage.getItem(KEY);
+    // quem já usava o site do Netlify continua com os seus dados
+    if (raw === null && !/\.github\.io$/.test(location.hostname)) raw = localStorage.getItem(OLD_KEY);
+    const d = JSON.parse(raw);
     if (d && d.users) return Object.assign(emptyDB(), d);
   } catch (e) {}
   return emptyDB();

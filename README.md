@@ -7,9 +7,13 @@ Trabalho escolar feito com HTML, CSS e JavaScript puro: sem frameworks, sem serv
 
 ## Ver o site
 
-- **Site:** https://rococo-licorice-04fdcc.netlify.app
-- **Código-fonte comentado:** https://rococo-licorice-04fdcc.netlify.app/codigo-fonte.html (também há um link no rodapé da tela de login).
+**👉 https://labdogui.github.io/Carwash/**
+
+Funciona no computador e no celular, sem instalar nada.
+
+- **Código-fonte comentado:** https://labdogui.github.io/Carwash/codigo-fonte.html (também há um link no rodapé da tela de login).
 - **Apresentação com todas as telas:** [docs/Carwash_Prototipo_Site_e_App.pdf](docs/Carwash_Prototipo_Site_e_App.pdf)
+- **Versão beta (Netlify):** https://rococo-licorice-04fdcc.netlify.app
 
 ## O que o app faz
 
@@ -52,6 +56,7 @@ LEIA-ME.txt           explicação completa da estrutura
 ## Observações
 
 - Os dados ficam no navegador de cada aparelho (localStorage). Para compartilhar entre celulares, o próximo passo é um banco de dados gratuito (ex.: Supabase).
+- **GitHub Pages:** o site é publicado a partir da branch `main` (Settings > Pages > Deploy from a branch > `main` / root) e se atualiza sozinho 1 a 2 minutos depois de cada envio. Como todos os sites de `labdogui.github.io` dividem o mesmo localStorage, as chaves do Carwash começam com `carwash-app.` para não se misturar com os outros projetos.
 - O Pix está em modo demonstração (chave fictícia). Para usar uma chave real, edite `PIX_KEY`, `PIX_NAME` e `PIX_CITY` em `js/config.js`.
 - **Unidades:** endereço, posição no mapa, fotos e foto 360° de cada unidade ficam em `UNIT_INFO`, em `js/config.js`. Sem fotos próprias, o app mostra fotos de lugares conhecidos perto da unidade (Wikipédia/Wikimedia Commons); sem foto 360°, o tour usa o Google Street View do endereço. O mapa, as fotos e o tour precisam de internet; sem conexão, o app mostra um aviso e o resto continua funcionando.
 - O QR Code usa a biblioteca de código aberto de Kazuhiko Arase (licença MIT). O mapa usa a biblioteca Leaflet com o mapa público do OpenStreetMap, e o tour 360° usa o Pannellum; as duas são carregadas da internet só quando a tela de locais abre. Todo o resto foi escrito para o projeto.

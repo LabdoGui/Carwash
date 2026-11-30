@@ -18,7 +18,7 @@ const actions = {
     S.user = null;
     S.draft = { vehicleId: null, serviceId: null, unit: null, date: null, time: null };
     try {
-      localStorage.removeItem('carwash.session');
+      localStorage.removeItem('carwash-app.session');
     } catch (e) {}
     go('login');
   },
@@ -45,7 +45,7 @@ const actions = {
     S.staffName = '';
     S.staff = { code: '', id: null, prob: false, ptxt: '' };
     try {
-      sessionStorage.removeItem('carwash.staff');
+      sessionStorage.removeItem('carwash-app.staff');
     } catch (e) {}
     go('login');
   },
@@ -94,7 +94,7 @@ const actions = {
   exitAdmin: () => {
     S.adminOk = false;
     try {
-      sessionStorage.removeItem('carwash.admin');
+      sessionStorage.removeItem('carwash-app.admin');
     } catch (e) {}
     go('login');
   },
@@ -640,7 +640,7 @@ const forms = {
     S.staffOk = true;
     S.staffName = n;
     try {
-      sessionStorage.setItem('carwash.staff', n);
+      sessionStorage.setItem('carwash-app.staff', n);
     } catch (e) {}
     go('staff');
   },
@@ -737,7 +737,7 @@ const forms = {
     if (v === ADMIN_PASS) {
       S.adminOk = true;
       try {
-        sessionStorage.setItem('carwash.admin', '1');
+        sessionStorage.setItem('carwash-app.admin', '1');
       } catch (e) {}
       S._snap = localStorage.getItem(KEY);
       go('admin');
@@ -747,7 +747,7 @@ const forms = {
 function startSession(u) {
   S.user = u;
   try {
-    localStorage.setItem('carwash.session', u.id);
+    localStorage.setItem('carwash-app.session', u.id);
   } catch (e) {}
   S.gv = { cat: 'Carro', sub: 'Sedan', model: '', color: '', plate: '' };
   S.showForm = false;

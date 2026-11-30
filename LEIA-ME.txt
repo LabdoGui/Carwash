@@ -4,7 +4,7 @@ Feito com HTML, CSS e JavaScript puro (sem frameworks e sem servidor próprio).
 
 
 COMO VER O CÓDIGO
-  - No site publicado: abra  https://rococo-licorice-04fdcc.netlify.app/codigo-fonte.html
+  - No site publicado: abra  https://labdogui.github.io/Carwash/codigo-fonte.html
     (também há o link "Ver o código-fonte do projeto" no rodapé da tela de login).
     A página mostra todas as pastas e abre cada arquivo com o código e o número das linhas.
   - No computador: descompacte o .zip e abra os arquivos com o VS Code ou o Bloco de Notas.
@@ -76,7 +76,18 @@ SENHAS DE DEMONSTRAÇÃO
   (ficam escritas em js/config.js; é normal em protótipo de trabalho)
 
 
-PUBLICAR OU ATUALIZAR DE GRAÇA (Netlify)
+SITE PUBLICADO (GitHub Pages)
+  Endereço: https://labdogui.github.io/Carwash/
+  - O site sai direto do repositório LabdoGui/Carwash (branch main) e se atualiza sozinho
+    1 a 2 minutos depois de cada envio (push).
+  - Configuração (já feita): Settings > Pages > "Deploy from a branch" > main > / (root).
+  - Depois de mudar arquivos, troque a versão em sw.js (ex.: carwash-v7 para carwash-v8)
+    para o celular baixar a versão nova.
+  - Todos os sites de labdogui.github.io dividem o mesmo localStorage, por isso as chaves
+    do Carwash começam com "carwash-app." (não se misturam com os outros projetos).
+
+
+OUTRA OPÇÃO: PUBLICAR NO NETLIFY (versão beta: https://rococo-licorice-04fdcc.netlify.app)
   1. Descompacte o .zip. Vai aparecer a pasta "carwash-site".
   2. Primeira vez: abra https://app.netlify.com/drop e arraste a pasta carwash-site.
      Site já publicado: abra o site no Netlify > aba "Deploys" > arraste a pasta inteira. O endereço continua o mesmo.
@@ -101,7 +112,7 @@ COLOCAR A SUA CHAVE PIX
   1. Abra js/config.js e procure:  CONFIGURE AQUI O SEU PIX
   2. Troque:  const PIX_KEY='SUA-CHAVE', PIX_NAME='SEU NOME', PIX_CITY='SUA CIDADE';
      Nome: até 25 letras, MAIÚSCULAS, sem acento. Cidade: até 15 letras, MAIÚSCULAS, sem acento. Mantenha as aspas.
-  3. Em sw.js troque a versão (ex.: carwash-v6 para carwash-v7) e publique a pasta de novo.
+  3. Em sw.js troque a versão (ex.: carwash-v7 para carwash-v8) e publique a pasta de novo.
   Enquanto a chave não for trocada, o Pix é simulado (modo demonstração).
   O app não sabe sozinho que o Pix chegou: o admin ou o colaborador confere no banco e toca em "Confirmar Pix".
   Dica: use uma chave aleatória para não expor CPF ou celular.

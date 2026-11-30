@@ -17,14 +17,14 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol))
 /* ============ início ============ */
 (function init() {
   try {
-    const id = localStorage.getItem('carwash.session');
+    const id = localStorage.getItem('carwash-app.session');
     const u = id && D.users.find(x => x.id === id);
     if (u) {
       S.user = u;
       S.screen = 'home';
     }
-    if (sessionStorage.getItem('carwash.admin') === '1') S.adminOk = true;
-    const sn = sessionStorage.getItem('carwash.staff');
+    if (sessionStorage.getItem('carwash-app.admin') === '1') S.adminOk = true;
+    const sn = sessionStorage.getItem('carwash-app.staff');
     if (STAFF.includes(sn)) {
       S.staffOk = true;
       S.staffName = sn;
@@ -52,8 +52,12 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol))
     seedDemo,
     clearDemo,
     reset: () => {
-      localStorage.clear();
-      sessionStorage.clear();
+      // apaga só os dados do Carwash (os outros sites do mesmo endereço continuam intactos)
+      [localStorage, sessionStorage].forEach(st =>
+        Object.keys(st)
+          .filter(k => k.startsWith('carwash-app.'))
+          .forEach(k => st.removeItem(k))
+      );
       location.reload();
     },
     db: () => D

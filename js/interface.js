@@ -85,7 +85,7 @@ function field({ id, label, type = 'text', ph = '', val = '', attrs = '', hint =
 function setTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   try {
-    localStorage.setItem('carwash.theme', t);
+    localStorage.setItem('carwash-app.theme', t);
   } catch (e) {}
   const m = $('meta[name=theme-color]');
   if (m) m.content = t === 'dark' ? '#0F172A' : '#F8FAFC';
